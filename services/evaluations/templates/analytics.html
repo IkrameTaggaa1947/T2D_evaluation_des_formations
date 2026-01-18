@@ -1,0 +1,229 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Évaluations Formations{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">
+        <i class="fas fa-chart-line text-blue-600 mr-3"></i>
+        Analytics Avancés
+    </h1>
+    <p class="text-gray-600">Analyses détaillées et insights</p>
+</div>
+
+<!-- Onglets -->
+<div class="tabs">
+    <button class="tab active" data-tab="tab-global">
+        <i class="fas fa-globe mr-2"></i>
+        Vue Globale
+    </button>
+    <button class="tab" data-tab="tab-formations">
+        <i class="fas fa-graduation-cap mr-2"></i>
+        Par Formation
+    </button>
+    <button class="tab" data-tab="tab-formateurs">
+        <i class="fas fa-chalkboard-teacher mr-2"></i>
+        Par Formateur
+    </button>
+    <button class="tab" data-tab="tab-temporel">
+        <i class="fas fa-calendar-alt mr-2"></i>
+        Temporel
+    </button>
+    <button class="tab" data-tab="tab-correlations">
+        <i class="fas fa-project-diagram mr-2"></i>
+        Corrélations
+    </button>
+</div>
+
+<!-- Onglet Global -->
+<div id="tab-global" class="tab-content active">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-trophy text-yellow-500 text-4xl mb-4"></i>
+                <p class="text-gray-600 mb-2">Score Moyen Global</p>
+                <h3 class="text-4xl font-bold text-gray-800">{{ "%.2f"|format(stats.get('moyenne_generale', 0)) }}/5</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-users text-blue-500 text-4xl mb-4"></i>
+                <p class="text-gray-600 mb-2">Total Participants</p>
+                <h3 class="text-4xl font-bold text-gray-800">{{ stats.get('total_evaluations', 0) }}</h3>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-body text-center">
+                <i class="fas fa-percent text-green-500 text-4xl mb-4"></i>
+                <p class="text-gray-600 mb-2">Taux de Satisfaction</p>
+                <h3 class="text-4xl font-bold text-gray-800">{{ "%.1f"|format(stats.get('taux_completion', 0)) }}%</h3>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">Distribution Générale des Scores</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="global-distribution" style="height: 400px;"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Onglet Formations -->
+<div id="tab-formations" class="tab-content">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">Top 10 Formations</h3>
+        </div>
+        <div class="card-body">
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rang</th>
+                            <th>Formation</th>
+                            <th>Score Moyen</th>
+                            <th>Participants</th>
+                            <th>Tendance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="badge badge-warning">🥇 1</span></td>
+                            <td>Python Data Science</td>
+                            <td><strong class="text-green-600">4.5/5</strong></td>
+                            <td>45</td>
+                            <td><i class="fas fa-arrow-up text-green-600"></i></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-info">🥈 2</span></td>
+                            <td>Excel Avancé</td>
+                            <td><strong class="text-green-600">4.3/5</strong></td>
+                            <td>38</td>
+                            <td><i class="fas fa-minus text-gray-400"></i></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-success">🥉 3</span></td>
+                            <td>Management Agile</td>
+                            <td><strong class="text-green-600">4.2/5</strong></td>
+                            <td>32</td>
+                            <td><i class="fas fa-arrow-up text-green-600"></i></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Onglet Formateurs -->
+<div id="tab-formateurs" class="tab-content">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">Performance des Formateurs</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="formateurs-chart" style="height: 400px;"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Onglet Temporel -->
+<div id="tab-temporel" class="tab-content">
+    <div class="card mb-6">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">Évolution Mensuelle</h3>
+        </div>
+        <div class="card-body">
+            <div id="temporal-evolution" style="height: 400px;"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">Analyse Saisonnière</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="seasonal-chart" style="height: 300px;"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Onglet Corrélations -->
+<div id="tab-correlations" class="tab-content">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">Matrice de Corrélation</h3>
+        </div>
+        <div class="card-body">
+            <div id="correlation-heatmap" style="height: 500px;"></div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Distribution globale
+new Chart(document.getElementById('global-distribution').getContext('2d'), {
+    type: 'bar',
+    data: {
+        labels: ['Satisfaction', 'Contenu', 'Logistique', 'Applicabilité'],
+        datasets: [{
+            label: 'Score Moyen',
+            data: [
+                {{ stats.get('moyenne_satisfaction', 0) }},
+                {{ stats.get('moyenne_contenu', 0) }},
+                {{ stats.get('moyenne_logistique', 0) }},
+                {{ stats.get('moyenne_applicabilite', 0) }}
+            ],
+            backgroundColor: ['#3B82F6', '#10B981', '#F59E0B', '#8B5CF6'],
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true, max: 5 } }
+    }
+});
+
+// Chart formateurs
+new Chart(document.getElementById('formateurs-chart').getContext('2d'), {
+    type: 'horizontalBar',
+    data: {
+        labels: ['Formateur A', 'Formateur B', 'Formateur C', 'Formateur D'],
+        datasets: [{
+            label: 'Score Moyen',
+            data: [4.5, 4.2, 4.0, 3.8],
+            backgroundColor: '#0078D4'
+        }]
+    }
+});
+
+// Évolution temporelle
+const temporalData = [{
+    x: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+    y: [3.0, 3.1, 2.9, 3.2, 3.1, 3.3, 3.2, 3.0, 3.1, 3.2, 3.1, 3.0],
+    type: 'scatter',
+    mode: 'lines+markers',
+    line: { color: '#0078D4', width: 3 }
+}];
+Plotly.newPlot('temporal-evolution', temporalData, { margin: { t: 20 } });
+
+// Heatmap corrélations
+const heatmapData = [{
+    z: [[1, 0.8, 0.6, 0.7], [0.8, 1, 0.5, 0.6], [0.6, 0.5, 1, 0.4], [0.7, 0.6, 0.4, 1]],
+    x: ['Satisfaction', 'Contenu', 'Logistique', 'Applicabilité'],
+    y: ['Satisfaction', 'Contenu', 'Logistique', 'Applicabilité'],
+    type: 'heatmap',
+    colorscale: 'Blues'
+}];
+Plotly.newPlot('correlation-heatmap', heatmapData);
+</script>
+{% endblock %}

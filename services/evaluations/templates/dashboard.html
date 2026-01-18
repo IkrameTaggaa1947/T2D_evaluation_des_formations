@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - Évaluations Formations{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">
+        <i class="fas fa-chart-pie text-blue-600 mr-3"></i>
+        Tableau de Bord
+    </h1>
+    <p class="text-gray-600">Vue d'ensemble des performances et indicateurs clés</p>
+</div>
+
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Card 1: Total Évaluations -->
+    <div class="kpi-card blue">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <p class="text-gray-500 text-sm font-medium uppercase mb-1">Total Évaluations</p>
+                <h3 class="text-3xl font-bold text-gray-800">{{ stats.get('total_evaluations', 0) }}</h3>
+            </div>
+            <div class="bg-blue-100 rounded-full p-4">
+                <i class="fas fa-file-alt text-blue-600 text-2xl"></i>
+            </div>
+        </div>
+        <p class="text-sm text-gray-600">
+            <i class="fas fa-calendar mr-1"></i>
+            Depuis janvier 2024
+        </p>
+    </div>
+
+    <!-- Card 2: Taux de Complétion -->
+    <div class="kpi-card green">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <p class="text-gray-500 text-sm font-medium uppercase mb-1">Taux de Complétion</p>
+                <h3 class="text-3xl font-bold text-gray-800">{{ "%.1f"|format(stats.get('taux_completion', 0)) }}%</h3>
+            </div>
+            <div class="bg-green-100 rounded-full p-4">
+                <i class="fas fa-check-circle text-green-600 text-2xl"></i>
+            </div>
+        </div>
+        <div class="progress">
+            <div class="progress-bar" style="width: {{ stats.get('taux_completion', 0) }}%"></div>
+        </div>
+    </div>
+
+    <!-- Card 3: Score Moyen -->
+    <div class="kpi-card yellow">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <p class="text-gray-500 text-sm font-medium uppercase mb-1">Score Moyen</p>
+                <h3 class="text-3xl font-bold text-gray-800">{{ "%.2f"|format(stats.get('moyenne_generale', 0)) }}/5</h3>
+            </div>
+            <div class="bg-yellow-100 rounded-full p-4">
+                <i class="fas fa-star text-yellow-600 text-2xl"></i>
+            </div>
+        </div>
+        <div class="flex items-center gap-1">
+            {% for i in range(5) %}
+                {% if i < stats.get('moyenne_generale', 0)|int %}
+                    <i class="fas fa-star text-yellow-400 text-lg"></i>
+                {% else %}
+                    <i class="far fa-star text-yellow-400 text-lg"></i>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Card 4: Évaluations Complètes -->
+    <div class="kpi-card purple">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <p class="text-gray-500 text-sm font-medium uppercase mb-1">Complètes</p>
+                <h3 class="text-3xl font-bold text-gray-800">{{ stats.get('evaluations_completes', 0) }}</h3>
+            </div>
+            <div class="bg-purple-100 rounded-full p-4">
+                <i class="fas fa-check-double text-purple-600 text-2xl"></i>
+            </div>
+        </div>
+        <p class="text-sm text-gray-600">
+            <i class="fas fa-clipboard-check mr-1"></i>
+            Sur {{ stats.get('total_evaluations', 0) }} total
+        </p>
+    </div>
+</div>
+
+<!-- Charts Section -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <!-- Scores par Critère -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                <i class="fas fa-radar text-blue-600 mr-2"></i>
+                Scores par Critère
+            </h2>
+        </div>
+        <div class="card-body">
+            <div id="radar-chart" style="height: 350px;"></div>
+        </div>
+    </div>
+
+    <!-- Taux de Complétion -->
+    <div class="card">
+        <div class="card-header">
+            <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                <i class="fas fa-chart-pie text-green-600 mr-2"></i>
+                Répartition Complétion
+            </h2>
+        </div>
+        <div class="card-body">
+            <canvas id="completion-chart" style="height: 350px;"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Évolution Temporelle -->
+<div class="card mb-8">
+    <div class="card-header">
+        <h2 class="text-xl font-bold text-gray-800 flex items-center">
+            <i class="fas fa-chart-line text-purple-600 mr-2"></i>
+            Évolution des Scores
+        </h2>
+    </div>
+    <div class="card-body">
+        <div id="temporal-chart" style="height: 400px;"></div>
+    </div>
+</div>
+
+<!-- Quick Actions -->
+<div class="card">
+    <div class="card-header">
+        <h2 class="text-xl font-bold text-gray-800 flex items-center">
+            <i class="fas fa-bolt text-yellow-600 mr-2"></i>
+            Actions Rapides
+        </h2>
+    </div>
+    <div class="card-body">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <a href="/reponses" class="btn btn-primary w-full justify-center">
+                <i class="fas fa-clipboard-list text-xl"></i>
+                <div class="text-left">
+                    <p class="font-semibold">Voir Réponses</p>
+                    <p class="text-xs opacity-80">Liste complète</p>
+                </div>
+            </a>
+
+            <a href="/analytics" class="btn btn-success w-full justify-center">
+                <i class="fas fa-chart-bar text-xl"></i>
+                <div class="text-left">
+                    <p class="font-semibold">Analytics Avancés</p>
+                    <p class="text-xs opacity-80">Analyses détaillées</p>
+                </div>
+            </a>
+
+            <a href="/commentaires" class="btn btn-outline w-full justify-center">
+                <i class="fas fa-comments text-xl"></i>
+                <div class="text-left">
+                    <p class="font-semibold">Commentaires</p>
+                    <p class="text-xs opacity-80">Word Cloud & Sentiments</p>
+                </div>
+            </a>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Données depuis le backend
+const scoresData = {
+    'Satisfaction': {{ stats.get('moyenne_satisfaction', 0) }},
+    'Contenu': {{ stats.get('moyenne_contenu', 0) }},
+    'Logistique': {{ stats.get('moyenne_logistique', 0) }},
+    'Applicabilité': {{ stats.get('moyenne_applicabilite', 0) }}
+};
+
+// Radar Chart
+const radarData = [{
+    type: 'scatterpolar',
+    r: Object.values(scoresData),
+    theta: Object.keys(scoresData),
+    fill: 'toself',
+    fillcolor: 'rgba(0, 120, 212, 0.2)',
+    line: { color: '#0078D4', width: 2 },
+    marker: { size: 8, color: '#0078D4' }
+}];
+
+const radarLayout = {
+    polar: {
+        radialaxis: { visible: true, range: [0, 5] }
+    },
+    showlegend: false,
+    margin: { t: 40, b: 40, l: 60, r: 60 }
+};
+
+Plotly.newPlot('radar-chart', radarData, radarLayout, {responsive: true});
+
+// Donut Chart
+const completionCtx = document.getElementById('completion-chart').getContext('2d');
+const completionRate = {{ stats.get('taux_completion', 0) }};
+new Chart(completionCtx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Complètes', 'Incomplètes'],
+        datasets: [{
+            data: [completionRate, 100 - completionRate],
+            backgroundColor: ['#10B981', '#EF4444'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: 'bottom' } }
+    }
+});
+
+// Temporal Chart (simulation)
+const temporalData = [{
+    x: ['Jan', 'Fév', 'Mar', 'Avr', 'Mai', 'Juin', 'Jul', 'Aoû', 'Sep', 'Oct', 'Nov', 'Déc'],
+    y: [3.0, 3.1, 2.9, 3.2, 3.1, 3.3, 3.2, 3.0, 3.1, 3.2, 3.1, 3.0],
+    type: 'scatter',
+    mode: 'lines+markers',
+    line: { color: '#8B5CF6', width: 3 },
+    marker: { size: 8 }
+}];
+
+const temporalLayout = {
+    xaxis: { title: 'Mois' },
+    yaxis: { title: 'Score Moyen', range: [0, 5] },
+    margin: { t: 20, b: 60, l: 60, r: 40 }
+};
+
+Plotly.newPlot('temporal-chart', temporalData, temporalLayout, {responsive: true});
+</script>
+{% endblock %}

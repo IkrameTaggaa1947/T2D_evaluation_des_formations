@@ -1,0 +1,149 @@
+{% extends "base.html" %}
+
+{% block title %}Commentaires - Évaluations Formations{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">
+        <i class="fas fa-comments text-blue-600 mr-3"></i>
+        Analyse des Commentaires
+    </h1>
+    <p class="text-gray-600">Word Cloud, sentiments et commentaires détaillés</p>
+</div>
+
+<!-- Filtres -->
+<div class="filters">
+    <div class="filter-group">
+        <label class="filter-label">Langue</label>
+        <select class="filter-select">
+            <option value="">Toutes</option>
+            <option value="fr">Français</option>
+            <option value="darija">Darija</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label class="filter-label">Sentiment</label>
+        <select class="filter-select">
+            <option value="">Tous</option>
+            <option value="positif"> Positif</option>
+            <option value="neutre"> Neutre</option>
+            <option value="negatif"> Négatif</option>
+        </select>
+    </div>
+    <div class="filter-group flex-grow">
+        <label class="filter-label">Recherche</label>
+        <input type="text" id="search-input" class="filter-input" placeholder="Rechercher dans les commentaires...">
+    </div>
+</div>
+
+<!-- Word Cloud -->
+<div class="card mb-8">
+    <div class="card-header flex justify-between items-center">
+        <h3 class="text-lg font-bold">Nuage de Mots</h3>
+        <div class="flex gap-2">
+            <button class="btn btn-outline btn-sm">FR</button>
+            <button class="btn btn-outline btn-sm">Darija</button>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-8 text-center" style="min-height: 400px;">
+            <p class="text-gray-400 text-sm mb-4">Word Cloud sera généré ici</p>
+            <div class="flex flex-wrap justify-center items-center gap-4">
+                <span class="text-4xl font-bold text-blue-600">Formation</span>
+                <span class="text-3xl font-semibold text-green-600">Excellent</span>
+                <span class="text-5xl font-bold text-purple-600">Pratique</span>
+                <span class="text-2xl font-medium text-yellow-600">Intéressant</span>
+                <span class="text-4xl font-bold text-red-500">Utile</span>
+                <span class="text-3xl font-semibold text-indigo-600">Complet</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Analyse de Sentiment -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
+    <div class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">Répartition des Sentiments</h3>
+        </div>
+        <div class="card-body">
+            <canvas id="sentiment-chart" style="height: 300px;"></canvas>
+        </div>
+    </div>
+    
+    <div class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">Statistiques</h3>
+        </div>
+        <div class="card-body">
+            <div class="space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600"> Positifs</span>
+                    <span class="text-2xl font-bold text-green-600">135 (45%)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600"> Neutres</span>
+                    <span class="text-2xl font-bold text-yellow-600">105 (35%)</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span class="text-gray-600"> Négatifs</span>
+                    <span class="text-2xl font-bold text-red-600">60 (20%)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Liste des Commentaires -->
+<div class="card">
+    <div class="card-header">
+        <h3 class="text-lg font-bold">Tous les Commentaires</h3>
+    </div>
+    <div class="card-body">
+        <div class="space-y-4">
+            {% for comment in comments %}
+            <div class="border-l-4 {% if comment.sentiment == 'positif' %}border-green-500{% elif comment.sentiment == 'neutre' %}border-yellow-500{% else %}border-red-500{% endif %} bg-gray-50 p-4 rounded-r-lg searchable-item">
+                <div class="flex justify-between items-start mb-2">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">
+                            {% if comment.sentiment == 'positif' %}
+                            {% elif comment.sentiment == 'neutre' %}
+                            {% else %} {% endif %}
+                        </span>
+                        <span class="badge badge-info">{{ comment.langue }}</span>
+                    </div>
+                    <span class="text-xs text-gray-500">Il y a 2 jours</span>
+                </div>
+                <p class="text-gray-700">{{ comment.text }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Sentiment Chart
+new Chart(document.getElementById('sentiment-chart').getContext('2d'), {
+    type: 'doughnut',
+    data: {
+        labels: [' Positif', ' Neutre', ' Négatif'],
+        datasets: [{
+            data: [45, 35, 20],
+            backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { position: 'bottom' }
+        }
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,387 @@
+{% extends "base.html" %}
+
+{% block title %}Réponses - Évaluations Formations{% endblock %}
+
+{% block content %}
+<!-- Header -->
+<div class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800 mb-2">
+        <i class="fas fa-clipboard-list text-blue-600 mr-3"></i>
+        Réponses aux Évaluations
+    </h1>
+    <p class="text-gray-600">Consultation et analyse des réponses</p>
+</div>
+
+<!-- Filtres -->
+<div class="filters">
+    <div class="filter-group">
+        <label class="filter-label">Date début</label>
+        <input type="date" id="filter-date-debut" class="filter-input">
+    </div>
+    <div class="filter-group">
+        <label class="filter-label">Date fin</label>
+        <input type="date" id="filter-date-fin" class="filter-input">
+    </div>
+    <div class="filter-group">
+        <label class="filter-label">Formation</label>
+        <select id="filter-formation" class="filter-select">
+            <option value="">Toutes</option>
+            <option value="python">Python Data</option>
+            <option value="sap">SAP</option>
+            <option value="excel">Excel Avancé</option>
+        </select>
+    </div>
+    <div class="filter-group">
+        <label class="filter-label">Langue</label>
+        <select id="filter-langue" class="filter-select">
+            <option value="">Toutes</option>
+            <option value="FR">Français</option>
+            <option value="Darija">Darija</option>
+        </select>
+    </div>
+    <button class="btn btn-primary">
+        <i class="fas fa-filter"></i>
+        Appliquer
+    </button>
+</div>
+
+<!-- Onglets -->
+<div class="tabs">
+    <button class="tab active" data-tab="tab-resume">
+        <i class="fas fa-chart-bar mr-2"></i>
+        Résumé
+    </button>
+    <button class="tab" data-tab="tab-individuelles">
+        <i class="fas fa-list mr-2"></i>
+        Réponses Individuelles
+        {% if evaluations %}({{ evaluations|length }}){% endif %}
+    </button>
+</div>
+
+<!-- Contenu Onglet Résumé -->
+<div id="tab-resume" class="tab-content active">
+    <div class="card mb-6">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">
+                <i class="fas fa-smile text-blue-600 mr-2"></i>
+                Satisfaction Globale
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-gray-600">Moyenne</span>
+                <span class="text-2xl font-bold text-blue-600">
+                    {% if stats and stats.moyenne_satisfaction %}
+                        {{ "%.2f"|format(stats.moyenne_satisfaction) }}/5
+                    {% else %}
+                        0.00/5
+                    {% endif %}
+                </span>
+            </div>
+            <canvas id="satisfaction-chart" style="height: 200px;"></canvas>
+        </div>
+    </div>
+
+    <div class="card mb-6">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">
+                <i class="fas fa-book text-green-600 mr-2"></i>
+                Qualité du Contenu
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-gray-600">Moyenne</span>
+                <span class="text-2xl font-bold text-green-600">
+                    {% if stats and stats.moyenne_contenu %}
+                        {{ "%.2f"|format(stats.moyenne_contenu) }}/5
+                    {% else %}
+                        0.00/5
+                    {% endif %}
+                </span>
+            </div>
+            <canvas id="contenu-chart" style="height: 200px;"></canvas>
+        </div>
+    </div>
+
+    <div class="card mb-6">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">
+                <i class="fas fa-cog text-yellow-600 mr-2"></i>
+                Logistique & Organisation
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-gray-600">Moyenne</span>
+                <span class="text-2xl font-bold text-yellow-600">
+                    {% if stats and stats.moyenne_logistique %}
+                        {{ "%.2f"|format(stats.moyenne_logistique) }}/5
+                    {% else %}
+                        0.00/5
+                    {% endif %}
+                </span>
+            </div>
+            <canvas id="logistique-chart" style="height: 200px;"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h3 class="text-lg font-bold">
+                <i class="fas fa-briefcase text-purple-600 mr-2"></i>
+                Applicabilité
+            </h3>
+        </div>
+        <div class="card-body">
+            <div class="flex items-center justify-between mb-4">
+                <span class="text-gray-600">Moyenne</span>
+                <span class="text-2xl font-bold text-purple-600">
+                    {% if stats and stats.moyenne_applicabilite %}
+                        {{ "%.2f"|format(stats.moyenne_applicabilite) }}/5
+                    {% else %}
+                        0.00/5
+                    {% endif %}
+                </span>
+            </div>
+            <canvas id="applicabilite-chart" style="height: 200px;"></canvas>
+        </div>
+    </div>
+</div>
+
+<!-- Contenu Onglet Individuelles -->
+<div id="tab-individuelles" class="tab-content">
+    {% if evaluations and evaluations|length > 0 %}
+    <div class="space-y-4">
+        {% for eval in evaluations %}
+        <div class="card searchable-item">
+            <div class="card-body">
+                <div class="flex justify-between items-start mb-4">
+                    <div>
+                        <h3 class="text-lg font-bold text-gray-800">
+                            {{ eval['Type de Formation']|default(eval.get('formation', 'Formation N/A')) }}
+                        </h3>
+                        <p class="text-sm text-gray-600">
+                            <i class="fas fa-calendar mr-1"></i>
+                            {{ eval.get('Date', 'N/A') }}
+                            {% if eval.get('ID Formation') %}
+                                | <i class="fas fa-hashtag ml-2 mr-1"></i>{{ eval['ID Formation'] }}
+                            {% endif %}
+                        </p>
+                    </div>
+                    <span class="badge badge-success">
+                        {% if eval.get('Évaluation_Complète', True) %}
+                            <i class="fas fa-check-circle mr-1"></i>Complète
+                        {% else %}
+                            <i class="fas fa-exclamation-circle mr-1"></i>Partielle
+                        {% endif %}
+                    </span>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-4">
+                    <!-- Satisfaction -->
+                    <div>
+                        <p class="text-xs text-gray-600 mb-1 font-semibold">Satisfaction</p>
+                        <div class="flex items-center gap-1">
+                            {% set satisfaction = eval.get('Satisfaction', 0)|int %}
+                            {% for i in range(5) %}
+                                {% if i < satisfaction %}
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                {% else %}
+                                    <i class="far fa-star text-gray-300 text-sm"></i>
+                                {% endif %}
+                            {% endfor %}
+                            <span class="text-xs ml-1 font-bold text-gray-700">{{ satisfaction }}/5</span>
+                        </div>
+                    </div>
+
+                    <!-- Contenu -->
+                    <div>
+                        <p class="text-xs text-gray-600 mb-1 font-semibold">Contenu</p>
+                        <div class="flex items-center gap-1">
+                            {% set contenu = eval.get('Contenu', 0)|int %}
+                            {% for i in range(5) %}
+                                {% if i < contenu %}
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                {% else %}
+                                    <i class="far fa-star text-gray-300 text-sm"></i>
+                                {% endif %}
+                            {% endfor %}
+                            <span class="text-xs ml-1 font-bold text-gray-700">{{ contenu }}/5</span>
+                        </div>
+                    </div>
+
+                    <!-- Logistique -->
+                    <div>
+                        <p class="text-xs text-gray-600 mb-1 font-semibold">Logistique</p>
+                        <div class="flex items-center gap-1">
+                            {% set logistique = eval.get('Logistique', 0)|int %}
+                            {% for i in range(5) %}
+                                {% if i < logistique %}
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                {% else %}
+                                    <i class="far fa-star text-gray-300 text-sm"></i>
+                                {% endif %}
+                            {% endfor %}
+                            <span class="text-xs ml-1 font-bold text-gray-700">{{ logistique }}/5</span>
+                        </div>
+                    </div>
+
+                    <!-- Applicabilité -->
+                    <div>
+                        <p class="text-xs text-gray-600 mb-1 font-semibold">Applicabilité</p>
+                        <div class="flex items-center gap-1">
+                            {% set applicabilite = eval.get('Applicabilité', 0)|int %}
+                            {% for i in range(5) %}
+                                {% if i < applicabilite %}
+                                    <i class="fas fa-star text-yellow-400 text-sm"></i>
+                                {% else %}
+                                    <i class="far fa-star text-gray-300 text-sm"></i>
+                                {% endif %}
+                            {% endfor %}
+                            <span class="text-xs ml-1 font-bold text-gray-700">{{ applicabilite }}/5</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Note Moyenne -->
+                {% if eval.get('Note_Moyenne') %}
+                <div class="bg-blue-50 border-l-4 border-blue-500 p-3 rounded mb-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-sm font-semibold text-blue-800">
+                            <i class="fas fa-chart-line mr-2"></i>Note Moyenne Globale
+                        </span>
+                        <span class="text-lg font-bold text-blue-600">
+                            {{ "%.2f"|format(eval['Note_Moyenne']) }}/5
+                        </span>
+                    </div>
+                </div>
+                {% endif %}
+
+                <!-- Commentaire -->
+                {% if eval.get('Commentaire') and eval['Commentaire'] not in ['', 'nan', 'None'] %}
+                <div class="bg-gray-50 border-l-4 border-gray-300 p-3 rounded-lg">
+                    <p class="text-xs text-gray-500 mb-1 font-semibold">
+                        <i class="fas fa-comment mr-1"></i>
+                        Commentaire
+                        {% if eval.get('Langue') %}
+                            <span class="badge badge-info ml-2">{{ eval['Langue'] }}</span>
+                        {% endif %}
+                    </p>
+                    <p class="text-sm text-gray-700">
+                        {{ eval['Commentaire'] }}
+                    </p>
+                </div>
+                {% else %}
+                <div class="bg-gray-50 p-3 rounded-lg text-center">
+                    <p class="text-xs text-gray-400 italic">
+                        <i class="fas fa-inbox mr-1"></i>Aucun commentaire
+                    </p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <div class="flex justify-center items-center gap-2 mt-8">
+        <button class="btn btn-outline" disabled>
+            <i class="fas fa-chevron-left"></i>
+            Précédent
+        </button>
+        <span class="text-gray-600">
+            Page 1 /
+            {% if total_count and total_count > 0 %}
+                {{ ((total_count / 20) + 0.999)|int }}
+            {% else %}
+                1
+            {% endif %}
+        </span>
+        <button class="btn btn-outline" disabled>
+            Suivant
+            <i class="fas fa-chevron-right"></i>
+        </button>
+    </div>
+
+    {% else %}
+    <!-- Message si aucune évaluation -->
+    <div class="empty-state">
+        <i class="fas fa-inbox text-6xl text-gray-300 mb-4"></i>
+        <p class="text-xl font-semibold text-gray-700 mb-2">Aucune évaluation disponible</p>
+        <p class="text-sm text-gray-500">Les évaluations apparaîtront ici une fois les données chargées.</p>
+        <a href="/" class="btn btn-primary mt-4">
+            <i class="fas fa-home mr-2"></i>
+            Retour au Dashboard
+        </a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Fonction pour créer un graphique en barres
+function createBarChart(canvasId, data, label) {
+    const ctx = document.getElementById(canvasId);
+    if (!ctx) {
+        console.error('Canvas non trouvé:', canvasId);
+        return;
+    }
+
+    return new Chart(ctx.getContext('2d'), {
+        type: 'bar',
+        data: {
+            labels: ['1⭐', '2⭐', '3⭐', '4⭐', '5⭐'],
+            datasets: [{
+                label: label,
+                data: data,
+                backgroundColor: [
+                    '#EF4444', // Rouge pour 1
+                    '#F59E0B', // Orange pour 2
+                    '#FCD34D', // Jaune pour 3
+                    '#84CC16', // Vert clair pour 4
+                    '#10B981'  // Vert pour 5
+                ],
+                borderWidth: 0,
+                borderRadius: 5
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { display: false },
+                tooltip: {
+                    callbacks: {
+                        label: function(context) {
+                            return context.parsed.y + ' évaluations';
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: {
+                        precision: 0
+                    }
+                }
+            }
+        }
+    });
+}
+
+// Créer les graphiques avec données simulées (à remplacer par vraies données via API)
+document.addEventListener('DOMContentLoaded', function() {
+    // TODO: Récupérer les vraies données via API
+    // Exemple: fetch('/api/v1/analytics/scores/distribution?criterion=Satisfaction')
+
+    createBarChart('satisfaction-chart', [10, 20, 50, 120, 100], 'Satisfaction');
+    createBarChart('contenu-chart', [15, 30, 60, 100, 95], 'Contenu');
+    createBarChart('logistique-chart', [8, 15, 45, 130, 102], 'Logistique');
+    createBarChart('applicabilite-chart', [12, 25, 55, 110, 98], 'Applicabilité');
+});
+</script>
+{% endblock %}

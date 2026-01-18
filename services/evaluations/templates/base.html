@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Évaluations Formations - Safran SED{% endblock %}</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Plotly -->
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <!-- Navigation Moderne -->
+    <nav class="sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+
+
+                <!-- Navigation Menu -->
+                <div class="flex items-center space-x-2 menu-desktop">
+                    <a href="/" class="nav-link {% if request.path == '/' %}active{% endif %}">
+                        <i class="fas fa-home mr-2"></i>
+                        Dashboard
+                    </a>
+                    <a href="/reponses" class="nav-link {% if '/reponses' in request.path %}active{% endif %}">
+                        <i class="fas fa-clipboard-list mr-2"></i>
+                        Réponses
+                    </a>
+                    <a href="/analytics" class="nav-link {% if '/analytics' in request.path %}active{% endif %}">
+                        <i class="fas fa-chart-line mr-2"></i>
+                        Analytics
+                    </a>
+                    <a href="/commentaires" class="nav-link {% if '/commentaires' in request.path %}active{% endif %}">
+                        <i class="fas fa-comments mr-2"></i>
+                        Commentaires
+                    </a>
+                </div>
+
+                <!-- User & Actions -->
+                <div class="flex items-center space-x-3">
+                    <button class="btn btn-outline" onclick="window.location.href='/api/v1/export/csv'">
+                        <i class="fas fa-download"></i>
+                        Exporter
+                    </button>
+                    <div class="flex items-center space-x-2 pl-4 border-l border-gray-300">
+                        <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center">
+                            <i class="fas fa-user text-sm"></i>
+                        </div>
+                        <span class="text-sm font-medium text-gray-700">Admin</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Breadcrumb -->
+    {% block breadcrumb %}{% endblock %}
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-8 fade-in">
+        {% block content %}{% endblock %}
+    </main>
+
+
+
+    <!-- Custom JavaScript -->
+    <script src="/static/js/main.js"></script>
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>
