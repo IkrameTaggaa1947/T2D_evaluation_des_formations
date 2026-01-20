@@ -1,0 +1,51 @@
+evaluation_id,formation_id,type_formation,formateur_id,satisfaction,contenu,logistique,applicabilite,commentaire,langue,date
+21600,FORM003,PrÃ©sentiel,FORMATEUR_006,3,4.5,4.8,4.7,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-16
+21601,FORM006,Webinaire,FORMATEUR_019,4,4.0,4.4,4.1,Bonne formation mais pourrait Ãªtre plus interactive,FranÃ§ais,2026-01-16
+21602,FORM005,E-learning,FORMATEUR_003,4,4.6,3.4,4.2,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-16
+21603,FORM003,E-learning,FORMATEUR_002,4,3.7,4.5,3.7,Bonne formation mais pourrait Ãªtre plus interactive,FranÃ§ais,2026-01-16
+21604,FORM006,Hybride,FORMATEUR_007,5,3.6,4.5,4.8,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-16
+21605,FORM006,Webinaire,FORMATEUR_005,4,4.5,3.6,3.7,Bonne formation mais pourrait Ãªtre plus interactive,FranÃ§ais,2026-01-16
+21606,FORM007,Atelier pratique,FORMATEUR_013,4,4.3,4.3,3.6,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-16
+21607,FORM010,Hybride,FORMATEUR_014,3,3.9,4.5,4.7,Formation trÃ¨s enrichissante et bien structurÃ©e,FranÃ§ais,2026-01-16
+21608,FORM002,E-learning,FORMATEUR_008,5,3.8,4.4,4.3,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-16
+21609,FORM008,PrÃ©sentiel,FORMATEUR_017,4,4.4,4.6,3.9,Contenu pertinent et applicable immÃ©diatement,FranÃ§ais,2026-01-16
+21610,FORM001,Hybride,FORMATEUR_013,4,4.9,4.4,3.7,TrÃ¨s satisfait de cette formation,FranÃ§ais,2026-01-16
+21611,FORM007,E-learning,FORMATEUR_005,4,4.5,4.6,3.8,Formation intÃ©ressante mais trop courte,FranÃ§ais,2026-01-16
+21612,FORM003,Hybride,FORMATEUR_002,4,4.3,4.3,3.7,TrÃ¨s satisfait de cette formation,FranÃ§ais,2026-01-16
+21613,FORM008,Atelier pratique,FORMATEUR_011,4,3.7,4.6,4.4,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-16
+21614,FORM004,E-learning,FORMATEUR_017,5,3.9,3.8,4.5,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-16
+21615,FORM007,Atelier pratique,FORMATEUR_008,5,4.3,4.3,4.2,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-16
+21616,FORM008,Hybride,FORMATEUR_007,5,4.8,4.4,4.5,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-16
+21617,FORM005,Atelier pratique,FORMATEUR_003,5,4.1,4.1,4.7,Formation trÃ¨s enrichissante et bien structurÃ©e,FranÃ§ais,2026-01-16
+21618,FORM001,Hybride,FORMATEUR_006,3,4.6,4.3,4.1,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-16
+21619,FORM001,Atelier pratique,FORMATEUR_015,5,3.7,3.8,4.5,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-16
+21620,FORM007,Hybride,FORMATEUR_002,3,3.5,4.5,4.9,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-16
+21621,FORM004,Webinaire,FORMATEUR_013,3,4.3,3.7,4.4,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-16
+21622,FORM004,E-learning,FORMATEUR_007,3,3.8,3.8,3.8,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-16
+21623,FORM009,Atelier pratique,FORMATEUR_014,5,3.7,4.7,4.4,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-16
+21624,FORM010,E-learning,FORMATEUR_004,5,3.7,4.4,3.6,Parfaitement adaptÃ© Ã  mes besoins professionnels,FranÃ§ais,2026-01-16
+21625,FORM006,Webinaire,FORMATEUR_004,3,4.1,4.5,4.6,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-16
+21626,FORM003,PrÃ©sentiel,FORMATEUR_012,5,3.7,3.6,4.5,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-16
+21627,FORM008,PrÃ©sentiel,FORMATEUR_013,3,4.2,4.1,4.5,Formation intÃ©ressante mais trop courte,FranÃ§ais,2026-01-16
+21628,FORM001,PrÃ©sentiel,FORMATEUR_017,4,3.8,4.7,3.6,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-16
+21629,FORM005,Atelier pratique,FORMATEUR_012,3,4.1,4.6,4.1,TrÃ¨s satisfait de cette formation,FranÃ§ais,2026-01-16
+21630,FORM007,Hybride,FORMATEUR_011,5,4.9,3.7,3.6,Formation trÃ¨s enrichissante et bien structurÃ©e,FranÃ§ais,2026-01-16
+21631,FORM001,E-learning,FORMATEUR_001,3,4.0,4.5,3.8,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-16
+21632,FORM002,Atelier pratique,FORMATEUR_005,5,4.9,4.2,4.5,Contenu pertinent et applicable immÃ©diatement,FranÃ§ais,2026-01-16
+21633,FORM003,Hybride,FORMATEUR_017,3,4.3,4.7,4.0,Formation trÃ¨s enrichissante et bien structurÃ©e,FranÃ§ais,2026-01-16
+21634,FORM006,E-learning,FORMATEUR_004,3,3.8,4.2,3.8,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-16
+21635,FORM010,PrÃ©sentiel,FORMATEUR_001,3,4.1,5.0,4.3,Parfaitement adaptÃ© Ã  mes besoins professionnels,FranÃ§ais,2026-01-16
+21636,FORM005,PrÃ©sentiel,FORMATEUR_008,4,4.5,3.1,4.2,TrÃ¨s satisfait de cette formation,FranÃ§ais,2026-01-16
+21637,FORM007,Atelier pratique,FORMATEUR_014,4,3.9,4.7,3.8,TrÃ¨s satisfait de cette formation,FranÃ§ais,2026-01-16
+21638,FORM007,Webinaire,FORMATEUR_010,4,4.3,3.5,4.3,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-16
+21639,FORM001,Hybride,FORMATEUR_013,4,3.7,4.7,3.5,Formation trÃ¨s enrichissante et bien structurÃ©e,FranÃ§ais,2026-01-16
+21640,FORM010,E-learning,FORMATEUR_009,5,4.2,3.7,3.5,Contenu pertinent et applicable immÃ©diatement,FranÃ§ais,2026-01-16
+21641,FORM006,E-learning,FORMATEUR_002,5,3.8,3.9,3.9,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-16
+21642,FORM002,Webinaire,FORMATEUR_017,5,4.6,3.8,3.8,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-16
+21643,FORM005,Hybride,FORMATEUR_014,4,4.0,4.0,4.2,Bonne formation mais pourrait Ãªtre plus interactive,FranÃ§ais,2026-01-16
+21644,FORM002,E-learning,FORMATEUR_001,3,4.5,4.6,4.5,Contenu pertinent et applicable immÃ©diatement,FranÃ§ais,2026-01-16
+21645,FORM001,E-learning,FORMATEUR_009,5,4.6,4.0,4.7,TrÃ¨s satisfait de cette formation,FranÃ§ais,2026-01-16
+21646,FORM010,Atelier pratique,FORMATEUR_013,4,3.9,4.0,4.2,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-16
+21647,FORM008,Webinaire,FORMATEUR_020,5,4.1,3.6,4.5,Parfaitement adaptÃ© Ã  mes besoins professionnels,FranÃ§ais,2026-01-16
+21648,FORM005,E-learning,FORMATEUR_014,3,4.3,4.1,3.7,Bonne formation mais pourrait Ãªtre plus interactive,FranÃ§ais,2026-01-16
+21649,FORM004,Webinaire,FORMATEUR_004,3,4.8,3.5,3.7,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-16

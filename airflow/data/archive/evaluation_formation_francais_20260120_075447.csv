@@ -1,0 +1,51 @@
+evaluation_id,formation_id,type_formation,formateur_id,satisfaction,contenu,logistique,applicabilite,commentaire,langue,date,processed_at,data_source
+8000,FORM001,Hybride,FORMATEUR_018,3,4.6,3.3,3.7,Formation intÃ©ressante mais trop courte,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8001,FORM007,Atelier pratique,FORMATEUR_006,5,4.4,4.2,4.3,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8002,FORM003,E-learning,FORMATEUR_014,5,4.0,4.4,4.2,Formation intÃ©ressante mais trop courte,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8003,FORM009,Hybride,FORMATEUR_003,5,4.0,4.1,3.5,Parfaitement adaptÃ© Ã  mes besoins professionnels,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8004,FORM008,E-learning,FORMATEUR_013,5,4.7,3.5,3.5,Formation trÃ¨s enrichissante et bien structurÃ©e,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8005,FORM006,PrÃ©sentiel,FORMATEUR_001,5,3.8,4.0,4.8,Contenu pertinent et applicable immÃ©diatement,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8006,FORM009,Hybride,FORMATEUR_004,3,4.5,3.5,5.0,TrÃ¨s satisfait de cette formation,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8007,FORM004,PrÃ©sentiel,FORMATEUR_007,3,4.5,3.2,4.9,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8008,FORM004,E-learning,FORMATEUR_018,3,3.7,4.0,4.7,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8009,FORM001,Hybride,FORMATEUR_007,4,4.2,3.2,4.4,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8010,FORM001,Hybride,FORMATEUR_002,4,4.6,3.3,3.5,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8011,FORM010,E-learning,FORMATEUR_014,3,4.1,3.8,3.6,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8012,FORM006,Webinaire,FORMATEUR_018,4,4.3,3.5,4.5,Formation trÃ¨s enrichissante et bien structurÃ©e,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8013,FORM006,Atelier pratique,FORMATEUR_009,5,4.9,5.0,3.5,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8014,FORM004,PrÃ©sentiel,FORMATEUR_004,3,4.6,3.8,4.9,Contenu pertinent et applicable immÃ©diatement,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8015,FORM001,Atelier pratique,FORMATEUR_006,4,5.0,4.9,4.9,TrÃ¨s satisfait de cette formation,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8016,FORM005,E-learning,FORMATEUR_004,5,3.6,4.3,3.7,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8017,FORM007,Atelier pratique,FORMATEUR_018,4,4.3,3.7,4.6,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8018,FORM007,PrÃ©sentiel,FORMATEUR_016,4,4.3,3.3,4.2,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8019,FORM008,Webinaire,FORMATEUR_003,3,4.1,3.3,4.7,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8020,FORM006,Atelier pratique,FORMATEUR_017,5,4.1,3.1,4.5,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8021,FORM002,Atelier pratique,FORMATEUR_013,3,3.7,3.4,3.8,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8022,FORM009,Hybride,FORMATEUR_017,4,4.1,4.9,4.4,Bonne formation mais pourrait Ãªtre plus interactive,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8023,FORM003,Atelier pratique,FORMATEUR_008,5,3.9,4.3,4.5,Formation intÃ©ressante mais trop courte,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8024,FORM008,Atelier pratique,FORMATEUR_006,3,4.3,4.9,3.9,Parfaitement adaptÃ© Ã  mes besoins professionnels,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8025,FORM006,E-learning,FORMATEUR_007,5,4.1,3.3,4.1,Bonne formation mais pourrait Ãªtre plus interactive,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8026,FORM009,PrÃ©sentiel,FORMATEUR_006,4,3.5,4.9,4.3,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8027,FORM010,Atelier pratique,FORMATEUR_002,3,4.8,4.9,4.8,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8028,FORM004,PrÃ©sentiel,FORMATEUR_016,4,4.5,3.9,4.3,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8029,FORM006,Atelier pratique,FORMATEUR_016,3,3.5,4.0,3.7,Parfaitement adaptÃ© Ã  mes besoins professionnels,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8030,FORM007,Hybride,FORMATEUR_003,3,5.0,4.3,3.7,Formation intÃ©ressante mais trop courte,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8031,FORM002,Webinaire,FORMATEUR_008,5,3.6,3.6,3.9,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8032,FORM002,PrÃ©sentiel,FORMATEUR_011,3,4.9,4.6,5.0,TrÃ¨s satisfait de cette formation,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8033,FORM004,E-learning,FORMATEUR_008,4,3.8,4.8,3.5,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8034,FORM009,Webinaire,FORMATEUR_020,5,4.4,4.3,4.0,Contenu pertinent et applicable immÃ©diatement,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8035,FORM005,E-learning,FORMATEUR_004,3,4.3,4.2,4.0,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8036,FORM006,Hybride,FORMATEUR_015,4,4.3,4.2,3.6,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8037,FORM008,Atelier pratique,FORMATEUR_001,3,4.4,3.2,5.0,Bonne formation mais pourrait Ãªtre plus interactive,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8038,FORM008,E-learning,FORMATEUR_004,4,4.3,3.1,3.7,Parfaitement adaptÃ© Ã  mes besoins professionnels,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8039,FORM003,PrÃ©sentiel,FORMATEUR_020,3,3.6,3.6,4.3,Formation trÃ¨s enrichissante et bien structurÃ©e,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8040,FORM006,Atelier pratique,FORMATEUR_011,4,3.6,3.2,4.5,"Excellent contenu, formateur compÃ©tent",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8041,FORM005,Webinaire,FORMATEUR_008,4,3.8,3.2,4.6,Formation trÃ¨s enrichissante et bien structurÃ©e,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8042,FORM001,PrÃ©sentiel,FORMATEUR_015,3,4.2,4.7,4.3,Contenu pertinent et applicable immÃ©diatement,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8043,FORM001,Hybride,FORMATEUR_004,4,4.3,4.2,4.8,Formation complÃ¨te avec de bons exemples pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8044,FORM003,Hybride,FORMATEUR_017,5,3.6,4.6,3.9,Parfaitement adaptÃ© Ã  mes besoins professionnels,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8045,FORM004,E-learning,FORMATEUR_019,5,4.8,4.2,4.7,Contenu pertinent et applicable immÃ©diatement,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8046,FORM007,Atelier pratique,FORMATEUR_015,4,4.7,4.8,4.6,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8047,FORM008,PrÃ©sentiel,FORMATEUR_016,3,4.3,3.7,4.4,Parfaitement adaptÃ© Ã  mes besoins professionnels,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8048,FORM002,Webinaire,FORMATEUR_009,3,3.9,4.4,4.7,"Formateur passionnÃ©, trÃ¨s bonne dynamique",FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
+8049,FORM001,E-learning,FORMATEUR_004,4,4.2,5.0,3.8,Aurait besoin de plus d'exercices pratiques,FranÃ§ais,2026-01-17,2026-01-20 00:09:38,lms_api
