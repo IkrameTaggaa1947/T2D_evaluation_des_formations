@@ -2,6 +2,17 @@
 API Routes pour les évaluations
 Routes API REST pour les opérations avancées
 """
+from app.backend.analytics import (
+    get_scores_distribution,
+    get_correlations_matrix,
+    get_performance_by_type
+)
+from app.backend.comments_analysis import (
+    get_comments_with_sentiment,
+    get_sentiment_stats,
+    extract_keywords,
+    get_comments_by_criteria
+)
 from fastapi import APIRouter, HTTPException, Query
 from fastapi.responses import Response
 from typing import Optional
@@ -12,21 +23,11 @@ import logging
 
 logger = logging.getLogger(__name__)
 router = APIRouter(tags=["Evaluations API"])
-from app.backend.comments_analysis import (
-    get_comments_with_sentiment,
-    get_sentiment_stats,
-    extract_keywords,
-    get_comments_by_criteria
-)
-from app.backend.analytics import (
-    get_scores_distribution,
-    get_correlations_matrix,
-    get_performance_by_type
-)
 
 # ============================================
 # ROUTES DE DONNÉES
 # ============================================
+
 
 @router.get("/evaluations")
 async def get_evaluations(
@@ -90,10 +91,12 @@ async def get_evaluation(evaluation_id: str):
         elif 'ID Formation' in df.columns:
             eval_data = df[df['ID Formation'] == evaluation_id]
         else:
-            raise HTTPException(status_code=404, detail="Colonne ID non trouvée")
+            raise HTTPException(
+                status_code=404, detail="Colonne ID non trouvée")
 
         if eval_data.empty:
-            raise HTTPException(status_code=404, detail="Évaluation non trouvée")
+            raise HTTPException(
+                status_code=404, detail="Évaluation non trouvée")
 
         return eval_data.iloc[0].to_dict()
 
@@ -125,7 +128,8 @@ async def get_summary_stats():
 
 @router.get("/analytics/temporal")
 async def get_temporal_analysis(
-        granularity: str = Query("monthly", regex="^(daily|weekly|monthly|quarterly|yearly)$")
+        granularity: str = Query(
+            "monthly", regex="^(daily|weekly|monthly|quarterly|yearly)$")
 ):
     """
     Analyse temporelle avec granularité configurable
@@ -246,6 +250,7 @@ async def get_formateurs_stats():
 # ROUTES COMMENTAIRES
 # ============================================
 
+
 @router.get("/commentaires")
 async def get_commentaires(
     langue: Optional[str] = None,
@@ -253,13 +258,13 @@ async def get_commentaires(
     limit: int = Query(50, le=500)
 ):
     """
-    Récupère les commentaires avec filtres
+    Récupère les commentaires avec filtres et extrait les topics
     """
     try:
         df = load_data()
 
         if 'Commentaire' not in df.columns:
-            return {"comments": [], "total": 0}
+            return {"comments": [], "total": 0, "topics": []}
 
         # Filtrer les commentaires non vides
         df_comments = df[df['Commentaire'].notna()].copy()
@@ -281,10 +286,14 @@ async def get_commentaires(
                 "score": float(row.get('Note_Moyenne', 0)) if 'Note_Moyenne' in row else None
             })
 
+        # Extract topics/keywords from comments
+        topics = extract_keywords(comments, top_n=10)
+
         return {
             "comments": comments,
             "total": len(df_comments),
-            "limit": limit
+            "limit": limit,
+            "topics": topics
         }
     except Exception as e:
         logger.error(f"❌ Erreur commentaires: {e}")

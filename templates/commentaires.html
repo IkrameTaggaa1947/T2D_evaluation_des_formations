@@ -47,15 +47,15 @@
         </div>
     </div>
     <div class="card-body">
-        <div class="bg-gradient-to-br from-blue-50 to-purple-50 rounded-lg p-8 text-center" style="min-height: 400px;">
+        <div class="bg-gradient-to-br from-blue-50 to-gray-100 rounded-lg p-8 text-center" style="min-height: 400px;">
             <p class="text-gray-400 text-sm mb-4">Word Cloud sera généré ici</p>
             <div class="flex flex-wrap justify-center items-center gap-4">
-                <span class="text-4xl font-bold text-blue-600">Formation</span>
-                <span class="text-3xl font-semibold text-green-600">Excellent</span>
-                <span class="text-5xl font-bold text-purple-600">Pratique</span>
-                <span class="text-2xl font-medium text-yellow-600">Intéressant</span>
-                <span class="text-4xl font-bold text-red-500">Utile</span>
-                <span class="text-3xl font-semibold text-indigo-600">Complet</span>
+                <span class="text-4xl font-bold text-blue-700">Formation</span>
+                <span class="text-3xl font-semibold text-gray-800">Excellent</span>
+                <span class="text-5xl font-bold text-black">Pratique</span>
+                <span class="text-2xl font-medium text-blue-900">Intéressant</span>
+                <span class="text-4xl font-bold text-gray-700">Utile</span>
+                <span class="text-3xl font-semibold text-blue-600">Complet</span>
             </div>
         </div>
     </div>
@@ -79,19 +79,44 @@
         <div class="card-body">
             <div class="space-y-4">
                 <div class="flex justify-between items-center">
-                    <span class="text-gray-600"> Positifs</span>
-                    <span class="text-2xl font-bold text-green-600">135 (45%)</span>
+                    <span class="text-gray-700"> Positifs</span>
+                    <span class="text-2xl font-bold text-blue-700">135 (45%)</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-gray-600"> Neutres</span>
-                    <span class="text-2xl font-bold text-yellow-600">105 (35%)</span>
+                    <span class="text-gray-700"> Neutres</span>
+                    <span class="text-2xl font-bold text-gray-700">105 (35%)</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-gray-600"> Négatifs</span>
-                    <span class="text-2xl font-bold text-red-600">60 (20%)</span>
+                    <span class="text-gray-700"> Négatifs</span>
+                    <span class="text-2xl font-bold text-black">60 (20%)</span>
                 </div>
             </div>
         </div>
+    </div>
+</div>
+
+<!-- Section Topics/Keywords -->
+<div class="card mb-8">
+    <div class="card-header">
+        <h3 class="text-lg font-bold">Sujets/Topics Extraits des Commentaires</h3>
+    </div>
+    <div class="card-body">
+            {% if topics and topics|length > 0 %}
+            <div class="flex flex-wrap gap-3">
+                {% for topic in topics %}
+                    {% set freq = topic['frequency'] if topic['frequency'] else 1 %}
+                    {% set size = 1.1 + (freq / (topics[0]['frequency'] if topics[0]['frequency'] else 1)) * 1.5 %}
+                    {% set colors = ['bg-blue-100 text-blue-800', 'bg-gray-100 text-gray-800', 'bg-black text-white'] %}
+                    {% set color = colors[loop.index0 % colors|length] %}
+                    <span class="px-3 py-1 rounded-full font-semibold {{ color }}" style="font-size: {{ size }}em; border: 1px solid #e5e7eb;">
+                        {{ topic['word'] }}
+                        <span class="text-xs align-super">({{ topic['frequency'] }})</span>
+                    </span>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="text-gray-500">Aucun sujet extrait pour l'instant.</p>
+            {% endif %}
     </div>
 </div>
 
@@ -103,7 +128,7 @@
     <div class="card-body">
         <div class="space-y-4">
             {% for comment in comments %}
-            <div class="border-l-4 {% if comment.sentiment == 'positif' %}border-green-500{% elif comment.sentiment == 'neutre' %}border-yellow-500{% else %}border-red-500{% endif %} bg-gray-50 p-4 rounded-r-lg searchable-item">
+            <div class="border-l-4 {% if comment.sentiment == 'positif' %}border-blue-700{% elif comment.sentiment == 'neutre' %}border-gray-700{% else %}border-black{% endif %} bg-gray-50 p-4 rounded-r-lg searchable-item">
                 <div class="flex justify-between items-start mb-2">
                     <div class="flex items-center gap-3">
                         <span class="text-2xl">
@@ -115,7 +140,7 @@
                     </div>
                     <span class="text-xs text-gray-500">Il y a 2 jours</span>
                 </div>
-                <p class="text-gray-700">{{ comment.text }}</p>
+                <p class="text-gray-800">{{ comment.text }}</p>
             </div>
             {% endfor %}
         </div>
@@ -133,7 +158,7 @@ new Chart(document.getElementById('sentiment-chart').getContext('2d'), {
         labels: [' Positif', ' Neutre', ' Négatif'],
         datasets: [{
             data: [45, 35, 20],
-            backgroundColor: ['#10B981', '#F59E0B', '#EF4444'],
+            backgroundColor: ['#1e3a8a', '#6b7280', '#111827'], // blue, grey, black
             borderWidth: 0
         }]
     },

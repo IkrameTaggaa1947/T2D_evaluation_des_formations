@@ -2,15 +2,16 @@
 DAG Airflow pour le refresh quotidien des données LMS
 À placer dans: airflow/dags/daily_lms_refresh.py
 """
-from airflow import DAG
-from airflow.operators.python import PythonOperator
-from datetime import datetime, timedelta
-import requests
 import pandas as pd
-import os
-import shutil
-from pathlib import Path
+from datetime import datetime, timedelta
+from airflow.operators.python import PythonOperator
+from airflow import DAG
 import logging
+from pathlib import Path
+import shutil
+import os
+import sys
+sys.path.append('/opt/airflow/app/backend')
 
 # Configuration des endpoints
 LMS_API_URL = "http://lms-simulator:5001/api/v1/evaluations/export"
@@ -59,7 +60,7 @@ def wait_for_lms(**context):
 
 def extract_from_lms(**context):
     """
-    Task 1: Extraction des données (version simplifiée)
+    Task 1: Extraction des données(version simplifiée)
     """
     execution_date = context['ds']  # Format: YYYY-MM-DD
     yesterday = (datetime.strptime(execution_date, '%Y-%m-%d') -
@@ -138,7 +139,7 @@ def create_mock_data_direct(date_str, context):
 
 def validate_data(**context):
     """
-    Task 2: Validation de la qualité des données (simplifiée)
+    Task 2: Validation de la qualité des données(simplifiée)
     """
     ti = context['ti']
     raw_file_path = ti.xcom_pull(
@@ -194,6 +195,25 @@ def transform_data(**context):
     df['processed_at'] = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
     df['data_source'] = 'mock' if is_mock_data else 'lms_api'
 
+    # Extraction des topics à partir des commentaires
+    comments = []
+    if 'commentaire' in df.columns:
+        for _, row in df.iterrows():
+            comments.append({"text": row['commentaire']})
+        import importlib.util
+        import sys
+        spec = importlib.util.spec_from_file_location(
+            "comments_analysis", "/opt/airflow/app/backend/comments_analysis.py")
+        comments_analysis = importlib.util.module_from_spec(spec)
+        sys.modules["comments_analysis"] = comments_analysis
+        spec.loader.exec_module(comments_analysis)
+        topics = comments_analysis.extract_keywords(comments, top_n=10)
+        # Ajout d'une colonne 'topics_extraits' avec les mots-clés séparés par des virgules
+        topic_words = ','.join([t['word'] for t in topics])
+        df['topics_extraits'] = topic_words
+    else:
+        df['topics_extraits'] = ''
+
     # Sauvegarde
     os.makedirs(STAGING_PATH, exist_ok=True)
     staging_file_path = f"{STAGING_PATH}/{CSV_FILENAME}"
@@ -216,7 +236,7 @@ def backup_old_csv(**context):
         os.makedirs(ARCHIVE_PATH, exist_ok=True)
         timestamp = datetime.now().strftime('%Y%m%d_%H%M%S')
         archive_file_path = f"{ARCHIVE_PATH}/{CSV_FILENAME.replace('.csv', '')}_{timestamp}.csv"
-        shutil.copy2(current_csv_path, archive_file_path)
+        shutil.copyfile(current_csv_path, archive_file_path)
         logger.info(f"✅ Ancien CSV archivé: {archive_file_path}")
     else:
         logger.info("ℹ️  Aucun CSV existant à archiver")
@@ -236,7 +256,7 @@ def deploy_new_csv(**context):
 
     os.makedirs(APP_DATABASE_PATH, exist_ok=True)
     destination_path = f"{APP_DATABASE_PATH}/{CSV_FILENAME}"
-    shutil.copy2(staging_file_path, destination_path)
+    shutil.copyfile(staging_file_path, destination_path)
 
     # Statistiques
     df = pd.read_csv(destination_path, encoding='utf-8')

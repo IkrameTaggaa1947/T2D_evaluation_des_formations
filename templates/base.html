@@ -51,10 +51,13 @@
 
                 <!-- User & Actions -->
                 <div class="flex items-center space-x-3">
-                    <button class="btn btn-outline" onclick="window.location.href='/api/v1/export/csv'">
-                        <i class="fas fa-download"></i>
-                        Exporter
-                    </button>
+                    <div class="flex items-center space-x-2">
+                        <img src="/static/img/safran_logo.png" alt="Safran Logo" class="h-8 w-auto mr-2" style="max-height:32px;" />
+                        <button class="btn btn-outline" onclick="window.location.href='/api/v1/export/csv'">
+                            <i class="fas fa-download"></i>
+                            Exporter
+                        </button>
+                    </div>
                     <div class="flex items-center space-x-2 pl-4 border-l border-gray-300">
                         <div class="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center">
                             <i class="fas fa-user text-sm"></i>

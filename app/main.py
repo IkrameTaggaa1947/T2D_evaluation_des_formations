@@ -19,6 +19,8 @@ app = FastAPI(
     version="2.0.0"
 )
 
+# Note: Pour changer le port, lancez Uvicorn avec --port 8001
+
 # Chemins
 BASE_DIR = Path(__file__).parent.parent
 STATIC_DIR = BASE_DIR / "static"
@@ -40,8 +42,8 @@ templates = Jinja2Templates(directory=str(TEMPLATES_DIR))
 
 # Importer les modules backend
 try:
-    from app.backend.loader import load_data
-    from app.backend.analytics import (
+    from .backend.loader import load_data
+    from .backend.analytics import (
         calculate_summary_stats,
         get_temporal_analysis,
         get_completion_rates
@@ -50,6 +52,7 @@ try:
 except ImportError as e:
     logger.warning(f"⚠️ Certains modules backend ne sont pas disponibles: {e}")
     # Fonctions de fallback
+
     def load_data():
         import pandas as pd
         return pd.DataFrame()
@@ -69,7 +72,7 @@ except ImportError as e:
 
 # Inclure les routes API
 try:
-    from app.routes import router as api_router
+    from .routes import router as api_router
     app.include_router(api_router, prefix="/api/v1")
     logger.info("✅ Routes API incluses")
 except ImportError as e:
@@ -110,14 +113,39 @@ async def dashboard(request: Request):
 @app.get("/reponses", response_class=HTMLResponse)
 async def reponses(request: Request):
     """
-    Page Réponses - Résumé et Individuelles (onglets)
+    Page Réponses - Résumé et Individuelles (onglets) avec filtres
     """
     try:
         df = load_data()
-        stats = calculate_summary_stats(df)
+        # Récupérer les filtres depuis la requête
+        params = request.query_params
+        date_debut = params.get('date_debut')
+        date_fin = params.get('date_fin')
+        formations = params.getlist('formation') if hasattr(params, 'getlist') else params.get(
+            'formation', '').split(',') if params.get('formation') else []
+        langues = params.getlist('langue') if hasattr(params, 'getlist') else params.get(
+            'langue', '').split(',') if params.get('langue') else []
 
+        # Appliquer les filtres si présents
+        if date_debut and 'Date' in df.columns:
+            df = df[df['Date'] >= date_debut]
+        if date_fin and 'Date' in df.columns:
+            df = df[df['Date'] <= date_fin]
+            if formations and ('Type de Formation' in df.columns or 'formation' in df.columns):
+                if 'Type de Formation' in df.columns:
+                    df = df[df['Type de Formation'].str.lower().isin(
+                        [f.lower() for f in formations])]
+                elif 'formation' in df.columns:
+                    df = df[df['formation'].str.lower().isin([f.lower()
+                                                              for f in formations])]
+            if langues and 'Langue' in df.columns:
+                df = df[df['Langue'].str.lower().isin([l.lower()
+                                                       for l in langues])]
+
+        stats = calculate_summary_stats(df)
         # Limiter à 20 évaluations pour la performance
-        evaluations_data = df.head(20).to_dict(orient='records') if not df.empty else []
+        evaluations_data = df.head(20).to_dict(
+            orient='records') if not df.empty else []
 
         return templates.TemplateResponse(
             "reponses.html",
@@ -207,13 +235,18 @@ async def commentaires(request: Request):
             "negatif": sum(1 for c in comments if c['sentiment'] == 'negatif')
         }
 
+        # Extraction des topics/keywords
+        from app.backend.comments_analysis import extract_keywords
+        topics = extract_keywords(comments, top_n=10)
+
         return templates.TemplateResponse(
             "commentaires.html",
             {
                 "request": request,
                 "comments": comments,
                 "sentiment_stats": sentiment_stats,
-                "total_comments": len(comments)
+                "total_comments": len(comments),
+                "topics": topics
             }
         )
     except Exception as e:
@@ -376,6 +409,6 @@ if __name__ == "__main__":
     uvicorn.run(
         "app.main:app",
         host="127.0.0.1",
-        port=8000,
+        port=8001,
         reload=True
     )

@@ -3,13 +3,28 @@
 {% block title %}Dashboard - Évaluations Formations{% endblock %}
 
 {% block content %}
-<!-- Header -->
-<div class="mb-8">
-    <h1 class="text-3xl font-bold text-gray-800 mb-2">
-        <i class="fas fa-chart-pie text-blue-600 mr-3"></i>
-        Tableau de Bord
-    </h1>
-    <p class="text-gray-600">Vue d'ensemble des performances et indicateurs clés</p>
+<!-- Hero Section -->
+<div class="relative mb-10">
+    <div class="h-64 md:h-80 w-full rounded-2xl overflow-hidden shadow-lg flex items-center justify-center bg-blue-900">
+        <div class="absolute inset-0 bg-blue-900"></div>
+        <div class="relative z-10 text-center text-white px-4">
+            <h1 class="text-4xl md:text-5xl font-extrabold mb-4 drop-shadow-lg tracking-tight">Bienvenue sur le Dashboard</h1>
+            <p class="text-lg md:text-2xl font-medium mb-2 drop-shadow">Vue d'ensemble des performances et indicateurs clés des évaluations formations</p>
+        </div>
+    </div>
+</div>
+
+<!-- Section d'Infos Rapides -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-10">
+    <div class="glass rounded-xl p-8 flex flex-col justify-center shadow-lg">
+        <h2 class="text-2xl font-bold text-blue-900 mb-2 flex items-center"><i class="fas fa-info-circle mr-2"></i> À propos</h2>
+        <p class="text-gray-700 mb-2">Ce tableau de bord vous permet de suivre l'évolution des évaluations de formation, d'analyser les taux de complétion, la satisfaction, et d'autres indicateurs clés.</p>
+        <p class="text-gray-600 text-sm">Données actualisées automatiquement. Inspiré par l'identité visuelle Safran.</p>
+    </div>
+    <div class="glass rounded-xl p-8 flex flex-col justify-center shadow-lg bg-gradient-to-br from-blue-50 to-white border border-blue-100">
+        <h2 class="text-2xl font-bold text-blue-900 mb-2 flex items-center"><i class="fas fa-lightbulb mr-2"></i> Astuce</h2>
+        <p class="text-gray-700">Utilisez les onglets pour explorer les réponses, les analyses avancées et les commentaires. Exportez les données pour vos propres rapports.</p>
+    </div>
 </div>
 
 <!-- KPI Cards -->
@@ -32,14 +47,14 @@
     </div>
 
     <!-- Card 2: Taux de Complétion -->
-    <div class="kpi-card green">
+    <div class="kpi-card blue">
         <div class="flex items-center justify-between mb-4">
             <div>
                 <p class="text-gray-500 text-sm font-medium uppercase mb-1">Taux de Complétion</p>
                 <h3 class="text-3xl font-bold text-gray-800">{{ "%.1f"|format(stats.get('taux_completion', 0)) }}%</h3>
             </div>
-            <div class="bg-green-100 rounded-full p-4">
-                <i class="fas fa-check-circle text-green-600 text-2xl"></i>
+            <div class="bg-blue-100 rounded-full p-4">
+                <i class="fas fa-check-circle text-blue-700 text-2xl"></i>
             </div>
         </div>
         <div class="progress">
@@ -48,20 +63,20 @@
     </div>
 
     <!-- Card 3: Score Moyen -->
-    <div class="kpi-card yellow">
+    <div class="kpi-card gray">
         <div class="flex items-center justify-between mb-4">
             <div>
                 <p class="text-gray-500 text-sm font-medium uppercase mb-1">Score Moyen</p>
                 <h3 class="text-3xl font-bold text-gray-800">{{ "%.2f"|format(stats.get('moyenne_generale', 0)) }}/5</h3>
             </div>
-            <div class="bg-yellow-100 rounded-full p-4">
-                <i class="fas fa-star text-yellow-600 text-2xl"></i>
+            <div class="bg-gray-200 rounded-full p-4">
+                <i class="fas fa-star text-gray-700 text-2xl"></i>
             </div>
         </div>
         <div class="flex items-center gap-1">
             {% for i in range(5) %}
                 {% if i < stats.get('moyenne_generale', 0)|int %}
-                    <i class="fas fa-star text-yellow-400 text-lg"></i>
+                    <i class="fas fa-star text-blue-700 text-lg"></i>
                 {% else %}
                     <i class="far fa-star text-yellow-400 text-lg"></i>
                 {% endif %}
@@ -70,18 +85,18 @@
     </div>
 
     <!-- Card 4: Évaluations Complètes -->
-    <div class="kpi-card purple">
+    <div class="kpi-card black">
         <div class="flex items-center justify-between mb-4">
             <div>
                 <p class="text-gray-500 text-sm font-medium uppercase mb-1">Complètes</p>
                 <h3 class="text-3xl font-bold text-gray-800">{{ stats.get('evaluations_completes', 0) }}</h3>
             </div>
-            <div class="bg-purple-100 rounded-full p-4">
-                <i class="fas fa-check-double text-purple-600 text-2xl"></i>
+            <div class="bg-black rounded-full p-4">
+                <i class="fas fa-check-double text-gray-100 text-2xl"></i>
             </div>
         </div>
         <p class="text-sm text-gray-600">
-            <i class="fas fa-clipboard-check mr-1"></i>
+            <i class="fas fa-clipboard-check text-blue-700 mr-1"></i>
             Sur {{ stats.get('total_evaluations', 0) }} total
         </p>
     </div>
@@ -93,7 +108,7 @@
     <div class="card">
         <div class="card-header">
             <h2 class="text-xl font-bold text-gray-800 flex items-center">
-                <i class="fas fa-radar text-blue-600 mr-2"></i>
+                <i class="fas fa-radar text-blue-700 mr-2"></i>
                 Scores par Critère
             </h2>
         </div>
@@ -106,7 +121,7 @@
     <div class="card">
         <div class="card-header">
             <h2 class="text-xl font-bold text-gray-800 flex items-center">
-                <i class="fas fa-chart-pie text-green-600 mr-2"></i>
+                <i class="fas fa-chart-pie text-blue-700 mr-2"></i>
                 Répartition Complétion
             </h2>
         </div>
@@ -120,7 +135,7 @@
 <div class="card mb-8">
     <div class="card-header">
         <h2 class="text-xl font-bold text-gray-800 flex items-center">
-            <i class="fas fa-chart-line text-purple-600 mr-2"></i>
+            <i class="fas fa-chart-line text-black mr-2"></i>
             Évolution des Scores
         </h2>
     </div>
@@ -133,7 +148,7 @@
 <div class="card">
     <div class="card-header">
         <h2 class="text-xl font-bold text-gray-800 flex items-center">
-            <i class="fas fa-bolt text-yellow-600 mr-2"></i>
+            <i class="fas fa-bolt text-blue-700 mr-2"></i>
             Actions Rapides
         </h2>
     </div>
@@ -147,8 +162,8 @@
                 </div>
             </a>
 
-            <a href="/analytics" class="btn btn-success w-full justify-center">
-                <i class="fas fa-chart-bar text-xl"></i>
+            <a href="/analytics" class="btn btn-primary w-full justify-center">
+                <i class="fas fa-chart-bar text-blue-700 text-xl"></i>
                 <div class="text-left">
                     <p class="font-semibold">Analytics Avancés</p>
                     <p class="text-xs opacity-80">Analyses détaillées</p>
@@ -156,7 +171,7 @@
             </a>
 
             <a href="/commentaires" class="btn btn-outline w-full justify-center">
-                <i class="fas fa-comments text-xl"></i>
+                <i class="fas fa-comments text-blue-700 text-xl"></i>
                 <div class="text-left">
                     <p class="font-semibold">Commentaires</p>
                     <p class="text-xs opacity-80">Word Cloud & Sentiments</p>
@@ -208,7 +223,7 @@ new Chart(completionCtx, {
         labels: ['Complètes', 'Incomplètes'],
         datasets: [{
             data: [completionRate, 100 - completionRate],
-            backgroundColor: ['#10B981', '#EF4444'],
+            backgroundColor: ['#1e3a8a', '#111827'], // blue, black
             borderWidth: 0
         }]
     },
@@ -225,7 +240,7 @@ const temporalData = [{
     y: [3.0, 3.1, 2.9, 3.2, 3.1, 3.3, 3.2, 3.0, 3.1, 3.2, 3.1, 3.0],
     type: 'scatter',
     mode: 'lines+markers',
-    line: { color: '#8B5CF6', width: 3 },
+    line: { color: '#1e3a8a', width: 3 },
     marker: { size: 8 }
 }];
 
